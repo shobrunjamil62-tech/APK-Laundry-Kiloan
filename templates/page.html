@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · Laundry Kiloan</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/beranda">Laundry<span>Kiloan</span></a>
+    <div class="top-actions">
+      {{if .User.ID}}<span class="user-label">{{.User.Role}}</span>{{end}}
+      <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu-panel" id="site-menu" hidden>
+        <a href="/beranda">Beranda</a>
+        {{if .User.ID}}
+          <a href="/">Dashboard</a>
+          <form method="post" action="/logout"><button type="submit">Keluar</button></form>
+        {{else}}
+          <a href="/login">Masuk</a>
+          <a href="/register">Buat akun</a>
+        {{end}}
+        <a href="/beranda#alur">Alur layanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {{if .Error}}<div class="alert alert-error" role="alert">{{.Error}}</div>{{end}}
+    {{if .Notice}}<div class="alert alert-success" role="status">{{.Notice}}</div>{{end}}
+
+    {{if eq .Page "home"}}
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="hero-kicker"><span class="hero-dot"></span> Laundry jadi lebih mudah</span>
+          <h1>Perawatan pakaian yang <span>rapi, bersih, dan praktis.</span></h1>
+          <p>Kelola pesanan laundry dalam satu alur sederhana. Pantau status cucian, pembayaran, dan riwayat kapan saja.</p>
+          <div class="hero-actions"><a class="button" href="/register">Mulai sebagai pelanggan</a><a class="button button-secondary" href="/login">Masuk ke akun</a></div>
+          <div class="hero-proof"><span>✓ Status cucian jelas</span><span>✓ Riwayat tersimpan</span><span>✓ Layanan praktis</span></div>
+        </div>
+        <div class="hero-art" aria-label="Ilustrasi layanan laundry">
+          <div class="art-sun"></div><div class="art-shirt">✦</div>
+          <div class="art-card"><span class="art-check">✓</span><span><strong>Cucianmu diproses</strong><small>Status dapat dipantau</small></span></div>
+          <div class="art-bubble">Bersih &amp; segar</div>
+        </div>
+      </section>
+      <section class="home-section" id="layanan">
+        <div class="section-heading"><p class="eyebrow">Layanan sederhana</p><h2>Semua proses, lebih mudah dipantau</h2><p>Informasi cucian tercatat rapi dari awal diterima hingga siap diambil.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-icon">01</span><h3>Order tercatat rapi</h3><p>Detail pelanggan, berat cucian, tarif, dan nota tersimpan dalam satu data order.</p></article>
+          <article class="feature-card"><span class="feature-icon">02</span><h3>Status yang jelas</h3><p>Lihat perkembangan cucian melalui tahapan Diterima, Dicuci, hingga Selesai.</p></article>
+          <article class="feature-card"><span class="feature-icon">03</span><h3>Riwayat dalam akun</h3><p>Pelanggan dapat masuk untuk melihat status dan transaksi cucian sebelumnya.</p></article>
+        </div>
+      </section>
+      <section class="flow-section" id="alur">
+        <div><p class="eyebrow">Alur layanan</p><h2>Dari order sampai siap diambil</h2><p>Setiap bagian terhubung agar pelanggan dan tim laundry melihat informasi yang sama.</p></div>
+        <div class="flow-steps"><span><b>1</b> Order diterima</span><i>→</i><span><b>2</b> Cucian diproses</span><i>→</i><span><b>3</b> Bayar &amp; ambil</span></div>
+      </section>
+      <section class="home-cta"><div><p class="eyebrow">Pantau cucian dengan mudah</p><h2>Sudah punya akun?</h2></div><div class="hero-actions"><a class="button" href="/register">Buat akun pelanggan</a><a class="button button-secondary" href="/login">Masuk</a></div></section>
+    {{else if eq .Page "login"}}
+      <section class="auth-card">
+        <p class="eyebrow">Selamat datang</p>
+        <h1>Masuk ke Laundry Kiloan</h1>
+        <p class="muted">Masuk sebagai petugas dengan username, atau pelanggan dengan username maupun nomor telepon.</p>
+        <form method="post" action="/login" class="form-stack">
+          <label>Username atau nomor telepon<input name="username" autocomplete="username" required autofocus></label>
+          <label>Kata sandi<span class="password-field"><input name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" data-password-toggle><span class="eye-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></span><span class="eye-closed" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6.5 0 10 6 10 6a14 14 0 0 1-3.1 3.6M6.2 6.2C3.5 8 2 12 2 12s3.5 6 10 6c1.4 0 2.7-.3 3.8-.8"></path></svg></span></button></span></label>
+          <button class="button" type="submit">Masuk</button>
+        </form>
+        <p class="form-foot">Pelanggan baru? <a href="/register">Buat akun</a></p>
+        <details class="demo-hint">
+          <summary>Akun demo untuk presentasi</summary>
+          <p>Kasir: <code>kasir</code> / <code>kasir123</code></p>
+          <p>Petugas cuci: <code>cuci</code> / <code>cuci123</code></p>
+          <p>Pemilik: <code>pemilik</code> / <code>pemilik123</code></p>
+        </details>
+      </section>
+    {{else if eq .Page "register"}}
+      <section class="auth-card">
+        <p class="eyebrow">Akun pelanggan</p>
+        <h1>Daftar pelanggan</h1>
+        <p class="muted">Buat akun untuk memantau status cucian dan melihat riwayat transaksi.</p>
+        <form method="post" action="/register" class="form-stack">
+          <label>Nama lengkap<input name="name" autocomplete="name" required autofocus></label>
+          <label>Username <span class="muted">(3–24 karakter, tanpa spasi)</span><input name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]{3,24}" required></label>
+          <label>Nomor HP<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>Kata sandi <span class="muted">(minimal 8 karakter)</span><span class="password-field"><input name="password" type="password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" data-password-toggle><span class="eye-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></span><span class="eye-closed" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6.5 0 10 6 10 6a14 14 0 0 1-3.1 3.6M6.2 6.2C3.5 8 2 12 2 12s3.5 6 10 6c1.4 0 2.7-.3 3.8-.8"></path></svg></span></button></span></label>
+          <button class="button" type="submit">Buat akun</button>
+        </form>
+        <p class="form-foot">Sudah punya akun? <a href="/login">Masuk</a></p>
+      </section>
+    {{else if eq .Page "edit"}}
+      {{with .Order}}
+      <section class="auth-card edit-card">
+        <p class="eyebrow">Perbarui data</p>
+        <h1>Edit order</h1>
+        <p class="muted">Order <strong>{{.ID}}</strong>. Tarif {{money .Rate}}/kg tetap mengikuti tarif saat order dibuat. Perubahan data akan terlihat oleh Petugas Cuci.</p>
+        <form method="post" action="/orders/edit" class="form-stack">
+          <input type="hidden" name="id" value="{{.ID}}">
+          <label>Nama pelanggan<input name="name" value="{{.CustomerName}}" required autofocus></label>
+          <label>Nomor HP<input name="phone" type="tel" value="{{.Phone}}" required></label>
+          <label>Berat (kg)<input name="weight" inputmode="decimal" value="{{weight .Weight}}" required></label>
+          <div class="edit-total">Total saat ini <strong>{{money .Total}}</strong></div>
+          <button class="button" type="submit">Simpan perubahan</button>
+          <a class="text-link" href="/">Kembali ke daftar order</a>
+        </form>
+      </section>
+      {{end}}
+    {{else if eq .Page "receipt"}}
+      {{with .Receipt}}
+      <section class="receipt-card">
+        <div class="receipt-head">
+          <div><p class="eyebrow">Bukti transaksi</p><h1>Laundry Kiloan</h1><p class="muted">Nota order dan pembayaran</p></div>
+          <span class="status status-{{if eq .Status "Selesai"}}done{{else if eq .Status "Dicuci"}}wash{{else if eq .Status "Batal"}}cancelled{{else}}new{{end}}">{{.Status}}</span>
+        </div>
+        <div class="receipt-meta"><span>Nomor order<strong>{{.ID}}</strong></span><span>Tanggal<strong>{{date .CreatedAt}}</strong></span></div>
+        <div class="receipt-meta"><span>Pelanggan<strong>{{.CustomerName}}</strong></span><span>Nomor HP<strong>{{.Phone}}</strong></span></div>
+        <div class="receipt-lines">
+          <div><span>Berat cucian</span><strong>{{weight .Weight}} kg</strong></div>
+          <div><span>Tarif per kg</span><strong>{{money .Rate}}</strong></div>
+          <div class="receipt-total"><span>Total biaya</span><strong>{{money .Total}}</strong></div>
+        </div>
+        {{if .PaymentID}}
+          <div class="receipt-payment">
+            <p class="eyebrow">Pembayaran · {{.PaymentID}}</p>
+            <div><span>Jumlah diterima</span><strong>{{money .AmountPaid}}</strong></div>
+            <div><span>Kembalian</span><strong>{{money .Change}}</strong></div>
+            <div><span>Tanggal bayar</span><strong>{{date .PaidAt}}</strong></div>
+          </div>
+        {{else}}
+          <p class="receipt-pending">Pembayaran belum dicatat.</p>
+        {{end}}
+        <p class="receipt-thanks">Terima kasih telah menggunakan layanan kami.</p>
+      </section>
+      <div class="receipt-actions"><button class="button" type="button" onclick="window.print()">Cetak / Simpan PDF</button><a class="button button-secondary" href="/">Kembali ke aplikasi</a></div>
+      {{end}}
+    {{else}}
+      <section class="page-heading">
+        <div><p class="eyebrow">Ruang kerja</p><h1>{{.Title}}</h1></div>
+        {{if eq .User.Role "Pemilik"}}<span class="rate-chip">Tarif saat ini <strong>{{money .Rate}}/kg</strong></span>{{end}}
+      </section>
+
+      {{if eq .User.Role "Pemilik"}}
+        <section class="stats-grid">
+          <article class="stat-card"><span>Jumlah order</span><strong>{{.OrderCount}}</strong></article>
+          <article class="stat-card"><span>Total berat</span><strong>{{weight .TotalWeight}} kg</strong></article>
+          <article class="stat-card"><span>Pembayaran tercatat</span><strong>{{money .Revenue}}</strong></article>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">Pengaturan</p><h2>Tarif laundry</h2></div></div>
+          <form method="post" action="/settings/rate" class="inline-form">
+            <label>Tarif per kilogram<input name="rate" type="number" min="1" value="{{.Rate}}" required></label>
+            <button class="button" type="submit">Simpan tarif</button>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">Ringkasan usaha</p><h2>Laporan order</h2></div></div>
+          <form method="get" action="/" class="inline-form date-filter">
+            <label>Dari tanggal<input type="date" name="from" value="{{.From}}"></label>
+            <label>Sampai tanggal<input type="date" name="to" value="{{.To}}"></label>
+            <button class="button button-secondary" type="submit">Tampilkan</button>
+          </form>
+        </section>
+      {{end}}
+
+      {{if eq .User.Role "Kasir"}}
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">Layanan kasir</p><h2>Buat order baru</h2></div><span class="tag">Penerimaan cucian</span></div>
+          <form method="post" action="/orders" class="order-form">
+            <label>Nama pelanggan<input name="name" required></label>
+            <label>Nomor HP<input name="phone" type="tel" required></label>
+            <label>Berat (kg)<input name="weight" inputmode="decimal" placeholder="Contoh: 3,5" required></label>
+            <div class="form-note">Tarif {{money .Rate}}/kg.</div>
+            <button class="button" type="submit">Simpan order</button>
+          </form>
+        </section>
+      {{end}}
+
+      {{if eq .User.Role "Pelanggan"}}
+        <section class="panel panel-note"><strong>Status dan riwayat cucian Anda</strong><span>Order yang dibuat dengan nomor HP akun ini akan tampil di sini.</span></section>
+      {{end}}
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">{{if eq .User.Role "Pelanggan"}}Riwayat{{else}}Data bersama{{end}}</p><h2>{{if eq .User.Role "Petugas Cuci"}}Daftar cucian{{else if eq .User.Role "Pelanggan"}}Riwayat transaksi{{else}}Daftar order{{end}}</h2></div>
+          {{if eq .User.Role "Pelanggan"}}<span class="tag">Akun Anda</span>{{end}}
+        </div>
+        {{if eq .User.Role "Kasir"}}
+          <form method="get" action="/" class="order-filter">
+            <label>Dari tanggal<input type="date" name="from" value="{{.From}}"></label>
+            <label>Sampai tanggal<input type="date" name="to" value="{{.To}}"></label>
+            <button class="button button-secondary" type="submit">Terapkan</button>
+            {{if or .From .To}}<a class="text-link" href="/">Lihat semua order</a>{{else}}<span class="muted">Menampilkan semua order</span>{{end}}
+          </form>
+        {{end}}
+        {{if .Orders}}
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>No. order</th>
+                {{if ne .User.Role "Pelanggan"}}<th>Pelanggan</th>{{end}}
+                <th>Berat</th><th>Total</th><th>Status cucian</th>
+                {{if ne .User.Role "Petugas Cuci"}}<th>Pembayaran / pengambilan</th>{{end}}
+                <th>Tanggal masuk</th><th>Aksi</th>
+              </tr></thead>
+              <tbody>
+              {{range .Orders}}
+                <tr class="{{if eq .Status "Batal"}}row-cancelled{{end}}">
+                  <td><strong>{{.ID}}</strong><small><a href="/receipt?id={{.ID}}">Lihat nota</a></small>{{if eq $.User.Role "Pelanggan"}}<small>{{.CustomerName}}</small>{{end}}</td>
+                  {{if ne $.User.Role "Pelanggan"}}<td>{{.CustomerName}}<small>{{.Phone}}</small></td>{{end}}
+                  <td>{{weight .Weight}} kg</td>
+                  <td>{{money .Total}}<small>{{money .Rate}}/kg</small></td>
+                  <td><span class="status status-{{if eq .Status "Selesai"}}done{{else if eq .Status "Dicuci"}}wash{{else if eq .Status "Batal"}}cancelled{{else}}new{{end}}">{{.Status}}</span></td>
+                  {{if ne $.User.Role "Petugas Cuci"}}
+                    <td>
+                      {{if .PaymentID}}
+                        <span class="status status-done">Dibayar</span><small>{{money .AmountPaid}} · {{.PaymentID}}</small><small>Kembalian {{money .Change}}</small>
+                        {{if .PickedUpAt}}<small>Diambil: {{date .PickedUpAt}}</small>{{end}}
+                      {{else if eq .Status "Batal"}}<span class="muted">Order dibatalkan</span>{{else}}<span class="muted">Belum dibayar</span>{{end}}
+                    </td>
+                  {{end}}
+                  <td>{{date .CreatedAt}}</td>
+                  <td class="actions">
+                    {{if eq $.User.Role "Petugas Cuci"}}
+                      {{if eq .Status "Diterima"}}
+                        <form method="post" action="/orders/status"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="status" value="Dicuci"><button class="button button-small" type="submit">Mulai cuci</button></form>
+                      {{else if eq .Status "Dicuci"}}
+                        <form method="post" action="/orders/status"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="status" value="Selesai"><button class="button button-small" type="submit">Tandai selesai</button></form>
+                      {{else}}<span class="muted">{{.Status}}</span>{{end}}
+                    {{else if eq $.User.Role "Kasir"}}
+                      {{if and (eq .Status "Selesai") (not .PaymentID)}}
+                        <form method="post" action="/payments" class="action-form"><input type="hidden" name="id" value="{{.ID}}"><label>Bayar (Rp)<input name="amount" type="number" min="{{.Total}}" value="{{.Total}}" aria-label="Jumlah bayar untuk {{.ID}}" required></label><button class="button button-small" type="submit">Catat bayar</button></form>
+                      {{else if and .PaymentID (not .PickedUpAt)}}
+                        <form method="post" action="/pickup"><input type="hidden" name="id" value="{{.ID}}"><button class="button button-small button-secondary" type="submit">Serahkan</button></form>
+                      {{else if and (ne .Status "Batal") (not .PaymentID)}}
+                        <div class="order-actions">
+                          <a class="button button-small button-secondary" href="/orders/edit?id={{.ID}}">Edit</a>
+                          <form method="post" action="/orders/cancel" onsubmit="return confirm('Batalkan order ini? Riwayatnya tetap tersimpan.');"><input type="hidden" name="id" value="{{.ID}}"><button class="button button-small button-danger" type="submit">Batalkan</button></form>
+                        </div>
+                      {{else}}<span class="muted">-</span>{{end}}
+                    {{else}}<span class="muted">-</span>{{end}}
+                  </td>
+                </tr>
+              {{end}}
+              </tbody>
+            </table>
+          </div>
+        {{else}}
+          <div class="empty-state"><strong>{{if or .From .To}}Tidak ada order pada rentang tanggal ini{{else}}Belum ada order{{end}}</strong><span>{{if or .From .To}}Coba ubah rentang tanggal atau lihat semua order.{{else}}Data akan muncul di sini setelah Kasir membuat order.{{end}}</span></div>
+        {{end}}
+      </section>
+      {{if eq .User.Role "Pelanggan"}}
+        <p class="privacy-note">Informasi cucian ini hanya dapat dilihat setelah masuk ke akun pelanggan.</p>
+      {{end}}
+    {{end}}
+  </main>
+  <footer class="footer">LaundryKiloan · Layanan laundry lebih praktis</footer>
+</body>
+</html>

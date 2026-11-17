@@ -1,0 +1,51 @@
+# Laundry Kiloan
+
+Prototipe web lokal untuk demonstrasi layanan LaundryKiloan dan alur kerja Kasir, Petugas Cuci, Pemilik, serta Pelanggan. Aplikasi memakai Go, HTML/CSS, JavaScript sederhana, dan SQLite. Tidak perlu GitHub, hosting, atau akun layanan online.
+
+## Menjalankan di Windows
+
+1. Buka folder proyek ini di VS Code.
+2. Buka terminal di VS Code dengan **Terminal > New Terminal**.
+3. Jalankan:
+
+   ```powershell
+   go mod tidy
+   go run .
+   ```
+
+   Perintah pertama mengunduh driver SQLite yang diperlukan. Perlu koneksi internet satu kali.
+4. Tunggu sampai terminal menampilkan `Laundry Kiloan berjalan di http://localhost:8080`.
+5. Buka `http://localhost:8080` di browser.
+6. Untuk menghentikan server, fokuskan terminal lalu tekan **Ctrl+C**.
+
+Database `laundry.db` dibuat otomatis di folder proyek. Jangan menghapusnya jika ingin mempertahankan data demo.
+
+## Akun demo
+
+| Peran | Nama pengguna | Kata sandi |
+|---|---|---|
+| Kasir | `kasir` | `kasir123` |
+| Petugas Cuci | `cuci` | `cuci123` |
+| Pemilik | `pemilik` | `pemilik123` |
+| Pelanggan | Username saat mendaftar | Kata sandi yang dibuat sendiri |
+
+Pelanggan dapat masuk menggunakan username atau nomor HP. Username harus 3–24 karakter, tanpa spasi. Untuk mengulang demo dari data kosong, hentikan server, lalu hapus `laundry.db` secara manual dari Explorer. Akun demo akan dibuat lagi saat aplikasi dijalankan.
+
+## Alur demo
+
+1. Buka Beranda, lalu masuk sebagai Kasir dan buat order dengan nama, nomor HP, serta berat.
+2. Kasir dapat mengedit order yang belum dibayar/diambil, atau membatalkan order. Perubahan segera terlihat oleh Petugas Cuci.
+3. Keluar, lalu masuk sebagai Petugas Cuci. Ubah status **Diterima → Dicuci → Selesai**; perubahan order Kasir terlihat di daftar yang sama.
+4. Masuk kembali sebagai Kasir. Catat pembayaran minimal sebesar total biaya, lalu tandai cucian diserahkan.
+5. Masuk sebagai Pemilik untuk melihat ringkasan, laporan periode, dan mengubah tarif.
+6. Daftarkan akun pelanggan dengan username, nomor HP, dan kata sandi. Gunakan nomor HP yang sama seperti order agar riwayat cucian tampil.
+
+Order yang dibatalkan ditandai **Batal** dan disembunyikan dari tindakan pemrosesan, tetapi catatannya tetap ada sebagai riwayat. Order yang sudah dibayar tidak bisa diedit atau dibatalkan supaya catatan pembayaran tetap konsisten. Kasir dapat memfilter order berdasarkan rentang tanggal atau melihat semua order.
+
+## Catatan prototipe
+
+- Server hanya mendengarkan di `localhost` pada komputer ini. Perangkat lain tidak dapat mengaksesnya melalui internet.
+- Sesi login disimpan sementara di memori dan akan berakhir ketika server dihentikan.
+- Jika database dari versi sebelumnya sudah ada, aplikasi menambahkan kolom username dan status pembatalan tanpa menghapus order lama.
+- Akun demo hanya untuk pembelajaran lokal; ganti kredensial sebelum aplikasi digunakan di lingkungan nyata.
+- Data pelanggan dan transaksi lokal hanya digunakan sebagai data uji. Jangan masukkan data pribadi nyata.
