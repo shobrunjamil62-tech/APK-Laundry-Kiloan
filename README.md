@@ -49,3 +49,28 @@ Order yang dibatalkan ditandai **Batal** dan disembunyikan dari tindakan pemrose
 - Jika database dari versi sebelumnya sudah ada, aplikasi menambahkan kolom username dan status pembatalan tanpa menghapus order lama.
 - Akun demo hanya untuk pembelajaran lokal; ganti kredensial sebelum aplikasi digunakan di lingkungan nyata.
 - Data pelanggan dan transaksi lokal hanya digunakan sebagai data uji. Jangan masukkan data pribadi nyata.
+
+## Deploy Cloudflare Containers
+
+Proyek ini sekarang menyertakan Dockerfile dan konfigurasi Cloudflare Container:
+
+- `Dockerfile` membangun server Go.
+- `wrangler.jsonc` menghubungkan Worker ke container pada port `8080`.
+- `src/index.ts` menjadi proxy HTTP antara Cloudflare dan container.
+- `package.json` memasang Wrangler dan package container.
+
+Di Cloudflare Dashboard:
+
+1. Buka **Workers & Pages**.
+2. Buat atau buka aplikasi **laundry-kiloan** yang terhubung ke repository GitHub.
+3. Buka **Settings > Builds**.
+4. Pilih production branch dan gunakan deploy command:
+
+   ```text
+   npm run deploy
+   ```
+
+5. Pastikan root build berada pada folder utama proyek yang berisi `wrangler.jsonc` dan `Dockerfile`.
+6. Simpan konfigurasi lalu lakukan deployment baru.
+
+Database saat ini memakai SQLite melalui `DATABASE_PATH=/data/laundry.db`. Penyimpanan container dapat hilang atau berpindah saat container dimulai ulang. Untuk deployment produksi, migrasikan data dari SQLite ke Cloudflare D1 atau tambahkan penyimpanan persisten yang didukung, lalu pindahkan sesi dari memori ke penyimpanan persisten.

@@ -62,6 +62,18 @@ func TestCanTransition(t *testing.T) {
 	}
 }
 
+func TestCanEditOrder(t *testing.T) {
+	if !canEditOrder(Order{Status: "Selesai"}) {
+		t.Fatal("a completed but unpaid and unpicked order should remain editable")
+	}
+	if canEditOrder(Order{Status: "Selesai", PaymentID: "BYR-TEST"}) {
+		t.Fatal("a paid order must not remain editable")
+	}
+	if canEditOrder(Order{Status: "Selesai", PickedUpAt: "2026-11-16T10:00:00Z"}) {
+		t.Fatal("a picked-up order must not remain editable")
+	}
+}
+
 func TestPasswordHash(t *testing.T) {
 	hash, err := hashPassword("contohsandi")
 	if err != nil {
@@ -103,6 +115,29 @@ func TestCashierPaymentFormPrefillsVisibleAmount(t *testing.T) {
 	if !strings.Contains(html, `name="from" value="2026-11-15"`) ||
 		!strings.Contains(html, `name="to" value="2026-11-16"`) {
 		t.Fatal("cashier order table should expose the selected date range")
+	}
+	if !strings.Contains(html, `>Edit</a>`) || !strings.Contains(html, `>Batalkan</button>`) {
+		t.Fatal("cashier should see Edit and Batalkan for a completed unpaid order")
+	}
+}
+
+func TestWasherCannotSeeReceiptLink(t *testing.T) {
+	app := newTestApp(t)
+	var page bytes.Buffer
+	err := app.templates.ExecuteTemplate(&page, "page.html", PageData{
+		Page:  "dashboard",
+		Title: "Petugas Cuci",
+		User:  User{ID: "cuci", Role: "Petugas Cuci"},
+		Orders: []Order{{
+			ID: "ORD-TEST", CustomerName: "Pelanggan Uji", Phone: "081234567890",
+			Weight: 2, Rate: 7000, Total: 14000, Status: "Diterima",
+		}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(page.String(), `href="/receipt?id=ORD-TEST"`) {
+		t.Fatal("washer dashboard must not expose a receipt link")
 	}
 }
 

@@ -210,7 +210,7 @@
               <tbody>
               {{range .Orders}}
                 <tr class="{{if eq .Status "Batal"}}row-cancelled{{end}}">
-                  <td><strong>{{.ID}}</strong><small><a href="/receipt?id={{.ID}}">Lihat nota</a></small>{{if eq $.User.Role "Pelanggan"}}<small>{{.CustomerName}}</small>{{end}}</td>
+                  <td><strong>{{.ID}}</strong>{{if ne $.User.Role "Petugas Cuci"}}<small><a href="/receipt?id={{.ID}}">Lihat nota</a></small>{{end}}{{if eq $.User.Role "Pelanggan"}}<small>{{.CustomerName}}</small>{{end}}</td>
                   {{if ne $.User.Role "Pelanggan"}}<td>{{.CustomerName}}<small>{{.Phone}}</small></td>{{end}}
                   <td>{{weight .Weight}} kg</td>
                   <td>{{money .Total}}<small>{{money .Rate}}/kg</small></td>
@@ -232,15 +232,16 @@
                         <form method="post" action="/orders/status"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="status" value="Selesai"><button class="button button-small" type="submit">Tandai selesai</button></form>
                       {{else}}<span class="muted">{{.Status}}</span>{{end}}
                     {{else if eq $.User.Role "Kasir"}}
-                      {{if and (eq .Status "Selesai") (not .PaymentID)}}
-                        <form method="post" action="/payments" class="action-form"><input type="hidden" name="id" value="{{.ID}}"><label>Bayar (Rp)<input name="amount" type="number" min="{{.Total}}" value="{{.Total}}" aria-label="Jumlah bayar untuk {{.ID}}" required></label><button class="button button-small" type="submit">Catat bayar</button></form>
-                      {{else if and .PaymentID (not .PickedUpAt)}}
-                        <form method="post" action="/pickup"><input type="hidden" name="id" value="{{.ID}}"><button class="button button-small button-secondary" type="submit">Serahkan</button></form>
-                      {{else if and (ne .Status "Batal") (not .PaymentID)}}
+                      {{if and (ne .Status "Batal") (not .PaymentID) (not .PickedUpAt)}}
+                        {{if eq .Status "Selesai"}}
+                          <form method="post" action="/payments" class="action-form"><input type="hidden" name="id" value="{{.ID}}"><label>Bayar (Rp)<input name="amount" type="number" min="{{.Total}}" value="{{.Total}}" aria-label="Jumlah bayar untuk {{.ID}}" required></label><button class="button button-small" type="submit">Catat bayar</button></form>
+                        {{end}}
                         <div class="order-actions">
                           <a class="button button-small button-secondary" href="/orders/edit?id={{.ID}}">Edit</a>
                           <form method="post" action="/orders/cancel" onsubmit="return confirm('Batalkan order ini? Riwayatnya tetap tersimpan.');"><input type="hidden" name="id" value="{{.ID}}"><button class="button button-small button-danger" type="submit">Batalkan</button></form>
                         </div>
+                      {{else if and (eq .Status "Selesai") .PaymentID (not .PickedUpAt)}}
+                        <form method="post" action="/pickup"><input type="hidden" name="id" value="{{.ID}}"><button class="button button-small button-secondary" type="submit">Serahkan</button></form>
                       {{else}}<span class="muted">-</span>{{end}}
                     {{else}}<span class="muted">-</span>{{end}}
                   </td>
