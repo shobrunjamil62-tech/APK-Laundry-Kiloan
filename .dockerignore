@@ -4,3 +4,5 @@
 *.db-shm
 *.db-wal
 .vscode
+node_modules
+package-lock.json

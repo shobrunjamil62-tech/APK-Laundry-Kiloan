@@ -1,0 +1,14 @@
+services:
+  laundry-kiloan:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: laundry-kiloan:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - laundry-data:/data
+    restart: unless-stopped
+
+volumes:
+  laundry-data:

@@ -43,6 +43,6 @@ func runServer(app *App) error {
 		Handler:           mux,
 		ReadHeaderTimeout: serverTimeout,
 	}
-	log.Println("Laundry Kiloan berjalan di http://localhost:8080")
+	log.Printf("Laundry Kiloan berjalan di http://%s", serverAddress)
 	return server.ListenAndServe()
 }

@@ -1,3 +1,13 @@
+---
+title: Laundry Kiloan
+emoji: "\U0001F9FA"
+colorFrom: blue
+colorTo: cyan
+sdk: docker
+app_port: 8080
+pinned: false
+---
+
 # Laundry Kiloan
 
 Prototipe web lokal untuk demonstrasi layanan LaundryKiloan dan alur kerja Kasir, Petugas Cuci, Pemilik, serta Pelanggan. Aplikasi memakai Go, HTML/CSS, JavaScript sederhana, dan SQLite. Tidak perlu GitHub, hosting, atau akun layanan online.
@@ -74,3 +84,20 @@ Di Cloudflare Dashboard:
 6. Simpan konfigurasi lalu lakukan deployment baru.
 
 Database saat ini memakai SQLite melalui `DATABASE_PATH=/data/laundry.db`. Penyimpanan container dapat hilang atau berpindah saat container dimulai ulang. Untuk deployment produksi, migrasikan data dari SQLite ke Cloudflare D1 atau tambahkan penyimpanan persisten yang didukung, lalu pindahkan sesi dari memori ke penyimpanan persisten.
+
+## Deploy gratis pada Oracle Cloud Always Free
+
+Gunakan VM Ubuntu dan tetapkan shape Always Free. Setelah SSH ke VM:
+
+```bash
+git clone https://github.com/shobrunjamil62-tech/APK-Laundry-Kiloan.git
+cd APK-Laundry-Kiloan
+chmod +x deploy-oracle.sh
+./deploy-oracle.sh
+```
+
+Logout dan login ulang agar grup Docker diterapkan. Jika Docker Compose belum tersedia, install ulang menggunakan `sudo apt-get install docker-compose-plugin`.
+
+Pada Oracle Cloud Console, buka `Virtual Cloud Network > Security Lists` dan tambahkan ingress rule `0.0.0.0/0:8080` untuk TCP. Buka juga port pada VM oleh skrip `deploy-oracle.sh`.
+
+Aplikasi dapat dibuka melalui `http://PUBLIC_IP_VM:8080`. Data SQLite disimpan pada Docker volume `laundry-data` sehingga tetap ada saat container direbuild atau restart.
